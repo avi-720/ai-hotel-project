@@ -1,35 +1,51 @@
+
 name: AI Hotel Concierge CI
 
 on:
   push:
-    branches: [main, master]
+    branches:
+      - main
+      - master
   pull_request:
-    branches: [main, master]
+    branches:
+      - main
+      - master
 
 jobs:
   frontend-check:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: "22"
+
       - name: Install, Lint, and Build Frontend
         run: |
           if [ -f "frontend/package.json" ]; then
             cd frontend
           fi
+
           npm install --no-audit --no-fund
           npm run lint
           npm run build
 
   backend-tests:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - name: Install Dependencies and Run Pytest
         working-directory: backend
         run: |
